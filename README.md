@@ -1,17 +1,17 @@
 # 🎬 PyVideoKit
 
-![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20GNU%2FLinux%20%7C%20macOS-blue)
+![Platform](https://img.shields.io/badge/platform-GNU%2FLinux%20%7C%20Windows%20%7C%20macOS-blue)
 ![Python](https://img.shields.io/badge/python-%3E%3D3.10-blue)
 ![Requires](https://img.shields.io/badge/requires-FFmpeg%2C%20SoX-blue)
 [![License](https://img.shields.io/badge/license-GPLv3-green)](LICENSE)
 [![Latest release](https://img.shields.io/github/v/release/Evilchuck666/PyVideoKit?label=download&sort=semver)](https://github.com/Evilchuck666/PyVideoKit/releases/latest)
 [![Build and tests](https://github.com/Evilchuck666/PyVideoKit/actions/workflows/release.yaml/badge.svg?branch=main)](https://github.com/Evilchuck666/PyVideoKit/actions/workflows/release.yaml)
 
-**FFmpeg-based video processing for Python: a library, a CLI and a desktop GUI.**
+**One toolkit. Three ways to work.**
 
 PyVideoKit trims, fades, converts and gives a VHS look to your videos. Use it
 from Python code, from the command line or from a drag-and-drop desktop app,
-on Windows, GNU/Linux or macOS.
+on GNU/Linux, Windows or macOS.
 
 🌐 **Website:** https://evilchuck666.github.io/PyVideoKit/
 
@@ -54,13 +54,11 @@ Using PyVideoKit-Libs from Python.
 | --- | --- |
 | Arch Linux (AUR) | [python-pyvideokit](https://aur.archlinux.org/pkgbase/pyvideokit) |
 | PyPI | [PyVideoKit](https://pypi.org/project/PyVideoKit/) |
-| GitHub release | [Wheels and source archives](https://github.com/Evilchuck666/PyVideoKit/releases/latest) |
+| GitHub release | Wheels (v0.4.4): [PyVideoKit](https://github.com/Evilchuck666/PyVideoKit/releases/download/v0.4.4/pyvideokit-0.4.4-py3-none-any.whl) · [Libs](https://github.com/Evilchuck666/PyVideoKit/releases/download/v0.4.4/pyvideokit_libs-0.4.4-py3-none-any.whl) · [CLI](https://github.com/Evilchuck666/PyVideoKit/releases/download/v0.4.4/pyvideokit_cli-0.4.4-py3-none-any.whl) · [GUI](https://github.com/Evilchuck666/PyVideoKit/releases/download/v0.4.4/pyvideokit_gui-0.4.4-py3-none-any.whl) · [All downloads](https://github.com/Evilchuck666/PyVideoKit/releases/latest) |
 
 [Release notes](https://github.com/Evilchuck666/PyVideoKit/releases/latest) · [SHA256SUMS.txt](https://github.com/Evilchuck666/PyVideoKit/releases/latest/download/SHA256SUMS.txt)
 
-## 🚀 Getting started
-
-### 🏗️ Arch Linux (AUR)
+### 🏹 Arch Linux (AUR)
 
 Install all three packages at once with the meta-package:
 
@@ -70,7 +68,7 @@ yay -S python-pyvideokit
 
 Pacman pulls in system dependencies (FFmpeg, FFprobe, SoX) automatically.
 
-### 🐍 Other systems (pip)
+### 🐍 PyPI
 
 ```bash
 pip install PyVideoKit
@@ -78,6 +76,8 @@ pip install PyVideoKit
 
 This installs PyVideoKit-Libs, PyVideoKit-CLI, and PyVideoKit-GUI in one go.
 Make sure **FFmpeg**, **FFprobe**, and **SoX** are available in your `PATH`.
+
+## 🚀 Getting started
 
 ### ▶️ First run
 
