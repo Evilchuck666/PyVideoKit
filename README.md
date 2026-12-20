@@ -50,6 +50,46 @@ Using PyVideoKit-Libs from Python.
 
 ## 📥 Download
 
+### ⚡ Quick install
+
+One command installs the latest PyVideoKit (the library, the command line and
+the desktop app) and adds it to your application menu.
+
+**GNU/Linux and macOS**, in a terminal:
+
+```bash
+curl -fsSL https://evilchuck666.github.io/PyVideoKit/install.sh | sh
+# or: wget -qO- https://evilchuck666.github.io/PyVideoKit/install.sh | sh
+```
+
+**Windows**, in PowerShell:
+
+```powershell
+irm https://evilchuck666.github.io/PyVideoKit/install.ps1 | iex
+```
+
+What the scripts install:
+
+- **Arch Linux and derivatives:** the `python-pyvideokit` AUR package, with
+  your AUR helper (paru, yay, pikaur or trizen) or with `makepkg`. Pacman
+  installs FFmpeg and SoX too.
+- **Other GNU/Linux distributions:** the PyPI packages with
+  [uv](https://docs.astral.sh/uv/), which also provides Python 3.13, plus a
+  menu entry.
+- **macOS:** the PyPI packages with uv, on a native Python for Intel or Apple
+  Silicon, plus `PyVideoKit.app` in your `Applications` folder.
+- **Windows:** the PyPI packages with uv, plus shortcuts in the Start menu and
+  on the desktop.
+
+Outside Arch Linux, install FFmpeg and SoX yourself: if they are missing, the
+script tells you how. Run the command again to update. You can read
+[install.sh](site/install.sh) and [install.ps1](site/install.ps1) before
+running them.
+
+### 📦 Manual download
+
+To install PyVideoKit yourself, pick a channel:
+
 | Channel | Package |
 | --- | --- |
 | Arch Linux (AUR) | [python-pyvideokit](https://aur.archlinux.org/pkgbase/pyvideokit) |

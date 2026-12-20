@@ -7,7 +7,7 @@ and SoX, plus the Arch Linux packaging.
 
 ## Desktop integration
 
-Non-Arch users can add PyVideoKit to their application launcher by manually creating the `.desktop` entry and icon.
+The [quick install](README.md#-quick-install) script creates the `.desktop` entry and icon for you. Non-Arch users who installed PyVideoKit another way can add it to their application launcher by creating them by hand.
 
 **1. Save the icon:**
 
