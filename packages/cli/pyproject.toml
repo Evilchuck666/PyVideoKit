@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "PyVideoKit-CLI"
-version = "0.4.4"
+version = "0.4.5"
 description = "Command-line interface for PyVideoKit: trim, concatenate, fade, VHS effect, WAV extraction, lossless FFV1 masters and 4K ProRes exports for YouTube"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,7 +13,7 @@ authors = [{name = "Evilchuck666", email = "carlos.martinez.medina1992@gmail.com
 dependencies = [
     "click>=8.0",
     "rich>=13.0",
-    "PyVideoKit-Libs>=0.4.4",
+    "PyVideoKit-Libs>=0.4.5",
 ]
 keywords = ["ffmpeg", "video", "cli", "video-processing", "ffv1", "prores", "vhs", "youtube"]
 

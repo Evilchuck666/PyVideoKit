@@ -94,7 +94,7 @@ To install PyVideoKit yourself, pick a channel:
 | --- | --- |
 | Arch Linux (AUR) | [python-pyvideokit](https://aur.archlinux.org/pkgbase/pyvideokit) |
 | PyPI | [PyVideoKit](https://pypi.org/project/PyVideoKit/) |
-| GitHub release | Wheels (v0.4.4): [PyVideoKit](https://github.com/Evilchuck666/PyVideoKit/releases/download/v0.4.4/pyvideokit-0.4.4-py3-none-any.whl) · [Libs](https://github.com/Evilchuck666/PyVideoKit/releases/download/v0.4.4/pyvideokit_libs-0.4.4-py3-none-any.whl) · [CLI](https://github.com/Evilchuck666/PyVideoKit/releases/download/v0.4.4/pyvideokit_cli-0.4.4-py3-none-any.whl) · [GUI](https://github.com/Evilchuck666/PyVideoKit/releases/download/v0.4.4/pyvideokit_gui-0.4.4-py3-none-any.whl) · [All downloads](https://github.com/Evilchuck666/PyVideoKit/releases/latest) |
+| GitHub release | Wheels (v0.4.5): [PyVideoKit](https://github.com/Evilchuck666/PyVideoKit/releases/download/v0.4.5/pyvideokit-0.4.5-py3-none-any.whl) · [Libs](https://github.com/Evilchuck666/PyVideoKit/releases/download/v0.4.5/pyvideokit_libs-0.4.5-py3-none-any.whl) · [CLI](https://github.com/Evilchuck666/PyVideoKit/releases/download/v0.4.5/pyvideokit_cli-0.4.5-py3-none-any.whl) · [GUI](https://github.com/Evilchuck666/PyVideoKit/releases/download/v0.4.5/pyvideokit_gui-0.4.5-py3-none-any.whl) · [All downloads](https://github.com/Evilchuck666/PyVideoKit/releases/latest) |
 
 [Release notes](https://github.com/Evilchuck666/PyVideoKit/releases/latest) · [SHA256SUMS.txt](https://github.com/Evilchuck666/PyVideoKit/releases/latest/download/SHA256SUMS.txt)
 

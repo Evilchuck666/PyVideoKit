@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "PyVideoKit-GUI"
-version = "0.4.4"
+version = "0.4.5"
 description = "PySide6 desktop app for PyVideoKit: trim, concatenate, fade, VHS effect, WAV extraction, lossless FFV1 masters and 4K ProRes exports for YouTube, with batch processing"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -21,7 +21,7 @@ dependencies = [
     # from Python 3.12 on, so only older interpreters skip that release.
     "PySide6>=6.0,!=6.12.0; python_version < '3.12'",
     "PySide6>=6.0; python_version >= '3.12'",
-    "PyVideoKit-Libs>=0.4.4",
+    "PyVideoKit-Libs>=0.4.5",
 ]
 keywords = ["ffmpeg", "video", "gui", "pyside6", "qt6", "video-processing", "ffv1", "prores", "vhs", "youtube"]
 
