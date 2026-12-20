@@ -1,0 +1,186 @@
+name: Test install scripts
+
+# Checks site/install.sh and site/install.ps1 and runs them on every system they
+# support, from this commit, the way the documented one-liners do (the script read
+# from stdin, as with 'curl ... | sh' and 'irm ... | iex'). They install the latest
+# published packages, so the weekly run also catches breakage outside this repository
+# (the AUR, PyPI, uv, PySide6, the Arch mirrors). Run it by hand after a release:
+#   gh workflow run installers.yaml -R Evilchuck666/PyVideoKit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/install.sh'
+      - 'site/install.ps1'
+      - '.github/workflows/installers.yaml'
+  pull_request:
+    paths:
+      - 'site/install.sh'
+      - 'site/install.ps1'
+      - '.github/workflows/installers.yaml'
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# The JavaScript actions below run on Node 24.
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: 'true'
+
+concurrency:
+  group: installers-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Check the scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # Windows PowerShell decodes what 'irm' downloads without knowing its charset.
+      - name: ASCII only
+        shell: bash
+        run: |
+          if LC_ALL=C grep -nP '[^\x00-\x7F]' site/install.sh site/install.ps1; then
+            echo "::error::The install scripts must be ASCII only."
+            exit 1
+          fi
+
+      - name: Check install.sh
+        run: |
+          sh -n site/install.sh
+          shellcheck -s sh site/install.sh
+
+      - name: Parse install.ps1
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/site/install.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors) { $errors | Format-List; exit 1 }
+
+  install:
+    name: Install (${{ matrix.os }})
+    needs: lint
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, macos-15-intel, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      QT_QPA_PLATFORM: offscreen
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Qt runtime libraries (GNU/Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y \
+            libegl1 libgl1 libxkbcommon0 libfontconfig1 libdbus-1-3
+
+      - name: Run install.sh
+        if: runner.os != 'Windows'
+        run: sh < site/install.sh
+
+      # The commands, and the desktop app started as the menu entry or the app does,
+      # left running for a while: a crash or a missing library ends it early.
+      - name: Check the menu entry and start PyVideoKit (GNU/Linux)
+        if: runner.os == 'Linux'
+        run: |
+          entry="$HOME/.local/share/applications/pvk-gui.desktop"
+          test -f "$entry"
+          test -s "$HOME/.local/share/icons/hicolor/scalable/apps/pvk-gui.svg"
+          executable="$(sed -n 's/^TryExec=//p' "$entry")"
+          "$(dirname "$executable")/pvk" --version
+          "$executable" &
+          pid=$!
+          sleep 20
+          kill -0 "$pid"
+          kill "$pid"
+
+      - name: Check the app bundle and start PyVideoKit (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          app="$HOME/Applications/PyVideoKit.app"
+          plutil -lint "$app/Contents/Info.plist"
+          test -s "$app/Contents/Resources/pvk-gui.icns"
+          uv="$(command -v uv || printf '%s' "$HOME/.local/bin/uv")"
+          "$("$uv" tool dir --bin)/pvk" --version
+          # The Python under PyVideoKit must match the Mac's processor.
+          python="$("$uv" tool dir)/pyvideokit-gui/bin/python"
+          test "$("$python" -c 'import platform; print(platform.machine())')" = "$(uname -m)"
+          "$app/Contents/MacOS/PyVideoKit" &
+          pid=$!
+          sleep 20
+          kill -0 "$pid"
+          kill "$pid"
+
+      # Windows PowerShell 5.1, the oldest version the script supports.
+      - name: Run install.ps1 and start PyVideoKit (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          Get-Content -Raw site/install.ps1 | Invoke-Expression
+          $icon = Join-Path $env:LOCALAPPDATA 'Programs\PyVideoKit\pvk-gui.ico'
+          $shortcuts = @(
+            (Join-Path ([Environment]::GetFolderPath('Programs')) 'PyVideoKit.lnk'),
+            (Join-Path ([Environment]::GetFolderPath('Desktop')) 'PyVideoKit.lnk')
+          )
+          foreach ($path in @($icon) + $shortcuts) {
+            if (-not (Test-Path $path)) { throw "Missing $path" }
+          }
+          pvk --version
+          if ($LASTEXITCODE -ne 0) { throw "pvk exited with $LASTEXITCODE" }
+          $shortcut = (New-Object -ComObject WScript.Shell).CreateShortcut($shortcuts[0])
+          $process = Start-Process -FilePath $shortcut.TargetPath -ArgumentList $shortcut.Arguments -PassThru
+          Start-Sleep -Seconds 20
+          if ($process.HasExited) { throw "PyVideoKit exited with $($process.ExitCode)" }
+          Stop-Process -Id $process.Id
+
+  # Arch Linux without an AUR helper: install.sh builds the AUR package with makepkg.
+  install-arch:
+    name: Install (Arch Linux, makepkg)
+    needs: lint
+    runs-on: ubuntu-24.04
+    container: archlinux:base-devel
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # makepkg refuses root, and the script asks sudo for pacman.
+      - name: Add a user with sudo
+        run: |
+          pacman -Syu --noconfirm --needed sudo
+          useradd -m editor
+          echo 'editor ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/editor
+
+      - name: Run install.sh
+        run: su editor -c "sh < '$GITHUB_WORKSPACE/site/install.sh'"
+
+      - name: Check the packages and start PyVideoKit
+        run: |
+          pacman -Q python-pyvideokit python-pyvideokit-cli python-pyvideokit-gui python-pyvideokit-libs ffmpeg sox
+          test -f /usr/share/applications/pvk-gui.desktop
+          test -f /usr/share/icons/hicolor/scalable/apps/pvk-gui.svg
+          su editor -c 'pvk --version'
+          su editor -c 'QT_QPA_PLATFORM=offscreen pvk-gui' &
+          pid=$!
+          sleep 20
+          kill -0 "$pid"
+          kill "$pid"
